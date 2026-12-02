@@ -11,7 +11,7 @@ export const timeline = [
 
 export const industries = 'Recruitment, foreign exchange and travel, superannuation, insolvency and debt, grocery and retail, health, and eCommerce.';
 export const tools = 'GA4, Google Search Console, Ahrefs and HubSpot, plus AI visibility tracking.';
-export const education = 'UNSW: Bachelor of Commerce (Finance) and Media (PR and Advertising). HSBC x FINSOC Women in Finance.';
+export const education = 'UNSW: Bachelor of Commerce (Finance) with a High Credit average, and Bachelor of Media (PR and Advertising) with a Distinction average.';
 
 // The 11 migrations, by industry and role. Order: led first, then supported.
 export const migrations = [
