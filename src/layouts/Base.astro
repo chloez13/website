@@ -23,6 +23,8 @@ interface Props {
 const { title, description, schema = [], ogType = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const jsonLd = JSON.stringify(graph(personSchema(), websiteSchema(), ...schema));
+// Google Analytics loads only in production builds, so local dev visits are never counted.
+const gaId = import.meta.env.PROD ? site.gaMeasurementId : null;
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -45,6 +47,13 @@ const jsonLd = JSON.stringify(graph(personSchema(), websiteSchema(), ...schema))
   <link rel="sitemap" href="/sitemap-index.xml">
   <link rel="alternate" type="application/rss+xml" title={`${site.name}: insights`} href="/rss.xml">
   <meta name="theme-color" content="#F9EEEB">
+  {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification}>}
+  {gaId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+      <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`} />
+    </>
+  )}
   <script type="application/ld+json" set:html={jsonLd} />
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>

@@ -18,6 +18,13 @@ export const site = {
   // [TODO] Chloe to supply. While these are null, the links fall back to the contact page.
   linkedin: 'https://www.linkedin.com/in/chloe-zheng/' as string | null,
   email: null as string | null,
+
+  // Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ9'. While null, no Google tag
+  // loads and the privacy policy says the site sets no cookies.
+  gaMeasurementId: null as string | null,
+  // Google Search Console HTML-tag verification code (the content="..." value only).
+  // Not needed if the domain is verified by DNS through Cloudflare (the recommended route).
+  googleSiteVerification: null as string | null,
 } as const;
 
 export const nav = [

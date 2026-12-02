@@ -36,7 +36,26 @@ The site runs as a Cloudflare Worker named `website`. It is connected to this re
 - **Build settings** (Worker → Settings → Build): build command `npm run build`, deploy command `npx wrangler deploy`, root directory blank. Every push to `main` deploys.
 - **Custom domain:** Worker → Settings → Domains & Routes → Add → Custom domain. Add `chloezheng.io`, then `www.chloezheng.io`. The domain is registered with Cloudflare, so the DNS records are created automatically.
 - **Unknown URLs** get `404.html` (`not_found_handling`). `public/_headers` sets security headers and long caching for `/_astro/*`.
-- **After launch:** verify the domain in Google Search Console and Bing Webmaster Tools with a DNS TXT record, then submit `https://chloezheng.io/sitemap-index.xml`.
+- **After launch:** see "Google Search Console and Analytics" below. Bing Webmaster Tools can import the site straight from Search Console.
+
+## Google Search Console and Analytics
+
+Both are off until their IDs are set in `src/lib/site.ts`. Nothing loads while the values are `null`.
+
+**Search Console (domain property, verified by DNS):**
+
+1. Go to https://search.google.com/search-console, choose **Add property → Domain** and enter `chloezheng.io` (no `https://`, no `www`). A domain property covers `www`, non-`www`, `http` and `https` together.
+2. Google detects that the DNS is on Cloudflare and offers **Verify with Cloudflare**. Sign in to Cloudflare and approve, and the TXT record is added for you. Otherwise copy the `google-site-verification=…` TXT value and add it in Cloudflare → `chloezheng.io` → DNS → Records → Add record (type `TXT`, name `@`).
+3. Once verified, open **Sitemaps** and submit `https://chloezheng.io/sitemap-index.xml`.
+4. Fallback only: if DNS verification is not possible, use a **URL prefix** property with the **HTML tag** method and put the `content` value in `googleSiteVerification` in `src/lib/site.ts`.
+
+**Google Analytics 4:**
+
+1. Go to https://analytics.google.com → Admin → **Create → Property**. Name it `chloezheng.io`, time zone Australia/Sydney, currency AUD.
+2. Add a **Web** data stream for `https://chloezheng.io`. Leave Enhanced measurement on.
+3. Copy the **Measurement ID** (`G-XXXXXXXXXX`) into `gaMeasurementId` in `src/lib/site.ts` and push. The tag loads only in production builds, and the privacy policy adds its Google Analytics section automatically.
+4. Recommended settings: Admin → Data retention → **14 months**; Admin → Data collection → leave **Google signals off** (no advertising use, which matches the privacy policy).
+5. Link the two: GA Admin → Product links → **Search Console links** → choose the `chloezheng.io` property and the web stream. Search queries then show in GA under Reports → Search Console (publish the collection in Library if it is hidden).
 
 ## Build progress
 
@@ -45,7 +64,7 @@ The site runs as a Cloudflare Worker named `website`. It is connected to this re
 3. [x] Home page, ready for Chloe's review
 4. [x] Remaining pages: services (three service pages), work and case study template, about/experience, insights, contact, privacy
 5. [ ] Quality pass: Lighthouse on mobile, structured-data validation, link check, keyboard test, OG images
-6. [ ] Deploy: Cloudflare Worker `website` connected; custom domain, Search Console and Bing Webmaster Tools still to do
+6. [ ] Deploy: Cloudflare Worker `website` connected; custom domain, Search Console, Analytics and Bing Webmaster Tools still to do (code for Search Console and GA4 is in; IDs needed)
 
 ## Open TODOs (Chloe to supply or confirm)
 
@@ -55,6 +74,7 @@ The site runs as a Cloudflare Worker named `website`. It is connected to this re
 - [ ] Case study detail: both case studies show only confirmed facts. Add the challenge and approach (hidden `[TODO]` comments in `src/content/work/`).
 - [ ] Article drafts: three outlines in `src/content/insights/`. The AI visibility piece comes first.
 - [ ] Pricing on service pages: "from" prices, or "enquire for pricing" (the default).
+- [ ] Google Analytics 4 Measurement ID (`G-…`) for `gaMeasurementId` in `src/lib/site.ts`. Search Console needs no code if verified by DNS.
 - [ ] Booking link (Cal.com or Calendly), if consulting calls are wanted later.
 - [ ] Optional: ABN for the footer; testimonials only with written permission.
 
