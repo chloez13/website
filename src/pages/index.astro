@@ -1,0 +1,201 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Serp from '../components/Serp.astro';
+import { linkedinHref, site } from '../lib/site';
+
+const featured = (await getCollection('work')).find((w) => w.data.featured);
+// The AI visibility piece leads: it serves the job search best (brief, open questions).
+const postOrder = ['measuring-ai-visibility', 'migration-checklist', 'hreflang-essentials'];
+const posts = (await getCollection('insights'))
+  .sort((a, b) => postOrder.indexOf(a.id) - postOrder.indexOf(b.id))
+  .slice(0, 3);
+
+const proof = [
+  { figure: '11', text: 'site migrations: seven led and four supported' },
+  { figure: '8', text: 'years in search and customer-facing digital, since 2017' },
+  { figure: '3', text: 'specialists in the SEO team I run at Alley Group' },
+  { figure: 'FY27', text: 'search and AI visibility benchmarks I built for Australia and New Zealand' },
+];
+
+const areas = [
+  {
+    n: 'i.',
+    title: 'Site migrations',
+    line: 'Replatforms, domain merges and redesigns where losing traffic is not an option.',
+    points: [
+      'Seven migrations led and four supported',
+      'Grocery, retail, financial services and insolvency',
+      'Author of my agency’s SEO and GEO migration checklist',
+    ],
+  },
+  {
+    n: 'ii.',
+    title: 'AI visibility (GEO)',
+    line: 'Measuring how often AI assistants cite and recommend a brand, and growing it.',
+    points: [
+      'Citations, share of voice and recommendation signals',
+      'Benchmarks for a recruitment business across AU and NZ',
+      'Reporting that senior stakeholders can act on',
+    ],
+  },
+  {
+    n: 'iii.',
+    title: 'SEO strategy and leadership',
+    line: 'Running search programs for national brands, and the team that delivers them.',
+    points: [
+      'SEO and GEO lead across four client accounts',
+      'Manager of a three-person SEO team',
+      'Claude skills that automate monthly reporting and decks',
+    ],
+  },
+];
+
+const steps = [
+  { name: 'Audit', text: 'Crawl the current site and benchmark rankings and traffic.' },
+  { name: 'Redirect mapping', text: 'Give every old URL a new home.' },
+  { name: 'Staging checks', text: 'Test redirects, tags and templates before launch.' },
+  { name: 'Launch', text: 'Go live against the checklist, with a rollback plan.' },
+  { name: 'Monitoring', text: 'Track crawl errors, rankings and traffic for weeks after.' },
+];
+
+const timeline = [
+  { when: 'Now', role: `${site.jobTitle}, ${site.employer}`, note: 'Formerly Indago Digital. I lead SEO and GEO for client accounts and run a three-person team.' },
+  { when: 'Since Dec 2021', role: `Founder, ${site.consultancy}`, note: 'SEO specialist work and marketing advisory alongside my agency role.' },
+  { when: 'Since Mar 2019', role: 'Agency SEO', note: 'Search for brands in recruitment, travel, finance, retail and health.' },
+  { when: 'Earlier', role: 'Havas Media Group', note: 'Media agency experience before moving into search.' },
+  { when: 'From Jul 2017', role: 'Apple Specialist', note: 'Where I learnt to explain technology simply.' },
+];
+
+const title = `${site.name}: SEO and AI search director in Sydney`;
+const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 site migrations, AI visibility benchmarking, and about eight years in search and digital.';
+---
+<Base title={title} description={description} ogType="profile">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">Chloe Zheng, SEO and AI search director</h1>
+      <p class="hero__lead">I lead SEO and GEO at {site.employer} in {site.city}. I run high-stakes site migrations, 11 so far, and I measure what AI assistants say about a brand.</p>
+      <div class="hero__actions">
+        <a class="textlink" href="/about/">View my experience <span aria-hidden="true">→</span></a>
+        <a class="textlink" href={linkedinHref()}>Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="plate plate--peach hero__plate">
+      <Serp query="seo director sydney" title="Chloe Zheng, SEO Director" />
+    </div>
+  </section>
+
+  <section class="proof" aria-label="At a glance">
+    {proof.map((p) => (
+      <div class="proof__item">
+        <p class="proof__figure">{p.figure}</p>
+        <p class="proof__text">{p.text}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="section" aria-label="Introduction">
+    <div class="narrow">
+      <p class="statement__text">I make technical search simple for senior stakeholders. My work protects the traffic a business already has when its website changes, and measures the visibility it is gaining in AI answers, not just in rankings.</p>
+      <a class="textlink" href="/about/">Read my experience <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="areas-title">
+    <div class="section__head">
+      <h2 id="areas-title" class="h2">What I lead</h2>
+    </div>
+    <ul class="areas">
+      {areas.map((a) => (
+        <li class="area">
+          <span class="area__n">{a.n}</span>
+          <h3 class="h3">{a.title}</h3>
+          <p>{a.line}</p>
+          <ul class="area__points">{a.points.map((pt) => <li>{pt}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+
+    <div class="method">
+      <div class="method__head">
+        <h3 class="h3">How I run a site migration</h3>
+        <a class="textlink" href="/services/seo-migrations/">Migration services <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="method__steps">
+        {steps.map((s) => (
+          <li><span class="method__dot" aria-hidden="true"></span><strong>{s.name}</strong><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="plate plate--terracotta feature__plate" aria-hidden="true">
+        <svg viewBox="0 0 320 360">
+          <g class="fine fine--light">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              <path d={`M84 ${28 + n * 36}h150`} />
+            ))}
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              <text x="52" y={33 + n * 36} class="feature__num">{n}</text>
+            ))}
+            <circle cx="234" cy="316" r="6" />
+            <path d="M240 312c44-40 44-168 0-208" />
+            <path d="m234 92 8 12-14 3" />
+            <circle cx="234" cy="100" r="6" class="feature__hit" />
+          </g>
+        </svg>
+      </div>
+      <div class="feature__text">
+        <p class="label">Featured case study</p>
+        <p class="feature__result" aria-label="From position 8 to position 2">#8<span>to</span>#2</p>
+        <h2 id="feature-title" class="h2">{featured.data.title}</h2>
+        <p>{featured.data.summary}</p>
+        <p class="feature__meta label"><span>{featured.data.industry}</span><span>{featured.data.service}</span><span>Client for 4+ years</span></p>
+        <a class="textlink" href={`/work/${featured.id}/`}>Read the case study <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="exp-title">
+    <div class="section__head">
+      <h2 id="exp-title" class="h2">Experience</h2>
+      <p class="label">About eight years in search and digital</p>
+    </div>
+    <ol class="timeline">
+      {timeline.map((t) => (
+        <li><span class="timeline__when">{t.when}</span><span class="timeline__role">{t.role}</span><span class="timeline__note">{t.note}</span></li>
+      ))}
+    </ol>
+    <div class="facts">
+      <div><h3 class="h3">Industries</h3><p>Recruitment, foreign exchange and travel, superannuation, insolvency and debt, grocery and retail, health, and eCommerce.</p></div>
+      <div><h3 class="h3">Tools</h3><p>GA4, Google Search Console, Ahrefs and HubSpot, plus AI visibility tracking.</p></div>
+      <div><h3 class="h3">Education</h3><p>UNSW: Bachelor of Commerce (Finance) and Media (PR and Advertising). HSBC x FINSOC Women in Finance.</p></div>
+    </div>
+    <div class="section__foot"><a class="textlink" href="/about/">View my full experience <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="writing-title">
+    <div class="section__head">
+      <h2 id="writing-title" class="h2">Writing on AI search</h2>
+      <a class="textlink" href="/insights/">All insights <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li class="post">
+          <p class="post__meta"><em>{p.data.draft ? 'In progress' : 'Article'}</em></p>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+</Base>
+
+<style>
+  .feature__num { fill: #fff; stroke: none; font: italic 400 20px "EB Garamond", serif; }
+  .feature__hit { fill: #fff; }
+</style>

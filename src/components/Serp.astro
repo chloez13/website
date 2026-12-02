@@ -1,0 +1,48 @@
+---
+// The hero's drawing: a hairline search result where chloezheng.io climbs to first.
+// Without JavaScript (or with reduced motion) it shows the final, ranked state.
+interface Props { query: string; title: string }
+const { query, title } = Astro.props;
+---
+<div class="serp" aria-hidden="true">
+  <div class="serp__field">
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <span class="serp__query" data-type-text={query}>{query}</span><span class="serp__caret"></span>
+  </div>
+  <p class="serp__count">About 1 result</p>
+  <ol class="serp__list">
+    <li class="serp__row" data-slot="1"><span class="serp__pos">1</span><span class="serp__lines"><span class="ln ln--url"></span><span class="ln ln--title"></span><span class="ln"></span></span></li>
+    <li class="serp__row" data-slot="2"><span class="serp__pos">2</span><span class="serp__lines"><span class="ln ln--url"></span><span class="ln ln--title"></span><span class="ln"></span></span></li>
+    <li class="serp__row serp__row--me" data-slot="3"><span class="serp__pos">3</span><span class="serp__lines"><span class="serp__url">chloezheng.io</span><span class="serp__title">{title}</span><span class="ln ln--me"></span></span></li>
+  </ol>
+</div>
+
+<script>
+  const serp = document.querySelector<HTMLElement>('.serp');
+  const query = serp?.querySelector<HTMLElement>('[data-type-text]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const rank = () => {
+    if (!serp) return;
+    serp.classList.add('is-ranked');
+    const set = (sel: string, n: string) => { const el = serp.querySelector(sel); if (el) el.textContent = n; };
+    set('.serp__row--me .serp__pos', '1');
+    set('[data-slot="1"] .serp__pos', '2');
+    set('[data-slot="2"] .serp__pos', '3');
+  };
+
+  if (!query || reduce) {
+    rank();
+  } else {
+    const full = query.dataset.typeText ?? '';
+    query.textContent = '';
+    let i = 0;
+    const step = () => {
+      i += 1;
+      query.textContent = full.slice(0, i);
+      if (i < full.length) setTimeout(step, 60 + Math.random() * 50);
+      else setTimeout(rank, 600);
+    };
+    setTimeout(step, 700);
+  }
+</script>
