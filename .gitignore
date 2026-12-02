@@ -1,3 +1,6 @@
 .taste-skill/
 __pycache__/
 .impeccable/review/
+node_modules/
+dist/
+.astro/

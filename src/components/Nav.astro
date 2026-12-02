@@ -1,0 +1,18 @@
+---
+import { nav, linkedinHref, site } from '../lib/site';
+const path = Astro.url.pathname;
+const external = !!site.linkedin;
+---
+<header class="nav">
+  <div class="nav__row">
+    <a class="wordmark" href="/" aria-label="Chloe Zheng, home">Chloe Zheng</a>
+    <nav class="nav__links" aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="nav__cta textlink" href={linkedinHref()} {...(external ? { rel: 'me noopener', target: '_blank' } : {})}>
+      Connect on LinkedIn <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>

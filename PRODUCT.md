@@ -8,15 +8,15 @@ web
 
 ## Stack
 
-delegated: static HTML, CSS and a little vanilla JS, no build step, so it can be hosted anywhere (GitHub Pages, Netlify, Cloudflare Pages) at chloezheng.io.
+Astro 7 + TypeScript, MDX content collections, plain CSS tokens, static output (Chloe's brief recommends it). Deploy target: Cloudflare Pages.
 
 ## Users
 
-Hiring managers, recruiters and prospective clients who want to know whether Chloe Zheng is the right person for an SEO role or project. They arrive from a link (CV, LinkedIn, an email) and skim for a few minutes.
+Primary (for now): recruiters and hiring managers for SEO and AI search director roles. Secondary: marketing leaders who might hire Chloe's consultancy for migrations, AI visibility audits or SEO strategy.
 
 ## Product Purpose
 
-chloezheng.io is Chloe Zheng's personal portfolio. It shows the SEO projects she has worked on, says who she is, and makes it easy to get in touch. Success: a visitor understands within seconds that Chloe does SEO, looks at the work, and emails her.
+chloezheng.io is Chloe Zheng's personal site. Chloe is SEO Director at Alley Group in Sydney and the founder of SEO Consulting by Chloe. The site's main job, by Chloe's decision on 2026-12-02, is job-search credibility; consulting leads come second. Success: a hiring manager sees her range, method and results within seconds and connects on LinkedIn.
 
 ## Positioning
 
@@ -24,8 +24,9 @@ A portfolio for an SEO specialist that behaves like the thing she works on: sear
 
 ## Capabilities and Constraints
 
-- One page: work grid, about, contact (confirmed by Chloe).
-- Projects are placeholders until Chloe supplies real ones.
+- Full sitemap from the brief: home, experience, work and case studies, insights, services (three pages), contact, privacy, 404 and the generated files.
+- No client is named anywhere (Chloe's decision). Alley Group, her employer, may be named.
+- No headshot. The CV download is off.
 
 ## Brand Commitments
 
@@ -34,7 +35,7 @@ A portfolio for an SEO specialist that behaves like the thing she works on: sear
 
 ## Evidence on Hand
 
-None yet. No real project names, metrics, clients, testimonials, photo, bio or contact address have been supplied. Do not invent any of them; placeholders stay clearly marked.
+Facts come from Chloe's website brief (Claude Doc). Confirmed facts include: 11 site migrations (seven led, four supported); Travel Card rankings from #8 to #2 for a travel money client of 4+ years; FY27 AI visibility benchmarks for AU and NZ; a three-person team; Claude skills for reporting; and her career path and education. Unconfirmed: the 45 → 85 figure, so leave it out. Do not invent metrics, clients or testimonials.
 
 ## Product Principles
 

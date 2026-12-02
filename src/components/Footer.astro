@@ -1,0 +1,23 @@
+---
+import { nav, site, linkedinHref } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="footer__main">
+    <h2 class="footer__title">Hiring for a search leader?</h2>
+    <p class="footer__lead">I’m open to conversations about SEO and AI search director roles in Sydney.</p>
+    <div class="footer__actions">
+      <a class="textlink textlink--light" href={linkedinHref()}>Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      <a class="textlink textlink--light" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <p class="footer__mark" aria-hidden="true">C<span>Z</span></p>
+  <div class="footer__base">
+    <nav aria-label="Footer">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p><em>{site.name}</em> · {site.city} · © {year}</p>
+  </div>
+</footer>
