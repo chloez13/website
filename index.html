@@ -15,217 +15,191 @@
 <meta name="theme-color" content="#F9EEEB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Rethink+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="nav">
-  <div class="wrap nav__row">
+  <div class="nav__row">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="brand" href="#top" aria-label="Chloe Zheng, back to top">
-      <span class="brand__dot" aria-hidden="true"></span>Chloe Zheng
-    </a>
+    <a class="wordmark" href="#top" aria-label="Chloe Zheng, back to top">Chloe Zheng</a>
     <nav class="nav__links" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <!-- CONTACT ADDRESS: replace hello@chloezheng.io with the inbox you want enquiries to reach (three places on this page) -->
-    <a class="btn btn--primary nav__cta" href="mailto:hello@chloezheng.io">Email me</a>
+    <p class="nav__note">Search &amp; content strategy</p>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- 1. Hero: a search results page where Chloe is the top result -->
+  <!-- 1. Hero: the statement on blush, beside a plate holding the search result where Chloe ranks first -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <div class="search" role="presentation">
-          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <span class="search__query" data-type-text="SEO specialist who gets websites found">SEO specialist who gets websites found</span><span class="search__caret" aria-hidden="true"></span>
-        </div>
-        <p class="hero__count">About 1 result, and it’s a good one</p>
-
-        <p class="crumb"><span class="crumb__fav" aria-hidden="true"></span>chloezheng.io <span aria-hidden="true">›</span> portfolio</p>
-        <h1 id="hero-title" class="hero__title">Chloe Zheng, SEO specialist</h1>
-        <p class="hero__lead">I help websites get found in search: technical audits, content strategy and on-page fixes that bring in more of the right visitors.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#work">See my work <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
-          <a class="btn btn--secondary" href="mailto:hello@chloezheng.io">Email me</a>
-        </div>
-      </div>
-
-      <!-- The results stack: chloezheng.io climbs from third to first once the query has typed -->
-      <div class="stack" aria-hidden="true">
-        <div class="result result--other" data-slot="1">
-          <span class="result__pos">1</span>
-          <span class="bar bar--url"></span><span class="bar bar--title"></span><span class="bar"></span><span class="bar bar--short"></span>
-        </div>
-        <div class="result result--other" data-slot="2">
-          <span class="result__pos">2</span>
-          <span class="bar bar--url"></span><span class="bar bar--title"></span><span class="bar"></span><span class="bar bar--short"></span>
-        </div>
-        <div class="result result--me" data-slot="3">
-          <span class="result__pos">3</span>
-          <span class="result__url"><span class="crumb__fav"></span>chloezheng.io</span>
-          <span class="result__title">Chloe Zheng, SEO specialist</span>
-          <span class="bar bar--ink"></span><span class="bar bar--ink bar--short"></span>
-          <span class="sticker">Top spot</span>
-        </div>
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">Chloe Zheng,<br>SEO specialist</h1>
+      <p class="hero__lead">Technical audits, content strategy and on-page work that help good websites get found by the people searching for them.</p>
+      <!-- CONTACT ADDRESS: replace hello@chloezheng.io with the inbox you want enquiries to reach (three places on this page) -->
+      <div class="hero__actions">
+        <a class="textlink" href="#work">View selected work <span aria-hidden="true">→</span></a>
+        <a class="textlink" href="mailto:hello@chloezheng.io">Email me <span aria-hidden="true">→</span></a>
       </div>
     </div>
-  </section>
 
-  <!-- 2. Work. Every project below is a PLACEHOLDER: replace the title, the line, the tags and the outcome with your own. -->
-  <section class="section section--work" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="section__head">
-        <h2 id="work-title">SEO projects I’ve worked on</h2>
-        <p class="section__intro">A few of the sites I’ve helped climb the rankings, from fixing what search engines couldn’t crawl to writing the pages people were searching for.</p>
-      </div>
-
-      <div class="work-grid">
-
-        <!-- PLACEHOLDER PROJECT 1 -->
-        <article class="project">
-          <div class="project__art project__art--blush">
-            <svg viewBox="0 0 320 190" role="img" aria-label="A site map where one broken page has been fixed">
-              <g class="ill">
-                <path class="ill-line" d="M160 40v26M160 66H70v28M160 66v28M160 66h90v28M70 116v22M40 138h60M250 116v22M220 138h60"/>
-                <rect class="ill-card" x="128" y="18" width="64" height="26" rx="8"/>
-                <rect class="ill-card" x="40" y="94" width="60" height="24" rx="8"/>
-                <rect class="ill-card" x="130" y="94" width="60" height="24" rx="8"/>
-                <rect class="ill-card ill-card--peach" x="220" y="94" width="60" height="24" rx="8"/>
-                <rect class="ill-card" x="22" y="138" width="36" height="22" rx="6"/><rect class="ill-card" x="82" y="138" width="36" height="22" rx="6"/>
-                <rect class="ill-card" x="202" y="138" width="36" height="22" rx="6"/><rect class="ill-card" x="262" y="138" width="36" height="22" rx="6"/>
-                <circle class="ill-badge" cx="282" cy="92" r="13"/><path class="ill-tick" d="m275 92 5 5 9-10"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project__body">
-            <span class="tag-placeholder">Placeholder</span>
-            <h3>Technical SEO audit for an online shop</h3>
-            <p>Found the pages search engines couldn’t crawl, fixed redirects and sped up the slowest templates.</p>
-            <ul class="chips" aria-label="Skills"><li>Technical SEO</li><li>Site speed</li></ul>
-            <p class="project__outcome">Outcome: add your result here</p>
-          </div>
-        </article>
-
-        <!-- PLACEHOLDER PROJECT 2 -->
-        <article class="project">
-          <div class="project__art project__art--peach">
-            <svg viewBox="0 0 320 190" role="img" aria-label="A document with a highlighted keyword under a magnifying glass">
-              <g class="ill">
-                <rect class="ill-card" x="70" y="18" width="150" height="156" rx="12"/>
-                <rect class="ill-fill-ink" x="90" y="40" width="80" height="10" rx="5"/>
-                <rect class="ill-fill-soft" x="90" y="64" width="110" height="7" rx="3.5"/>
-                <rect class="ill-fill-soft" x="90" y="80" width="96" height="7" rx="3.5"/>
-                <rect class="ill-fill-accent" x="90" y="96" width="70" height="12" rx="4"/>
-                <rect class="ill-fill-soft" x="90" y="118" width="104" height="7" rx="3.5"/>
-                <rect class="ill-fill-soft" x="90" y="134" width="84" height="7" rx="3.5"/>
-                <circle class="ill-lens" cx="196" cy="104" r="34"/><path class="ill-line ill-line--thick" d="m220 128 26 26"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project__body">
-            <span class="tag-placeholder">Placeholder</span>
-            <h3>Content strategy for a software blog</h3>
-            <p>Researched what buyers search for and planned articles that answer those questions.</p>
-            <ul class="chips" aria-label="Skills"><li>Keyword research</li><li>Content</li></ul>
-            <p class="project__outcome">Outcome: add your result here</p>
-          </div>
-        </article>
-
-        <!-- PLACEHOLDER PROJECT 3 -->
-        <article class="project">
-          <div class="project__art project__art--grey">
-            <svg viewBox="0 0 320 190" role="img" aria-label="A street map with a pin on a local business">
-              <g class="ill">
-                <rect class="ill-card" x="30" y="20" width="260" height="150" rx="14"/>
-                <path class="ill-road" d="M30 110c60-6 90-40 150-36s80 30 110 26M120 20c4 40-10 90 6 150M220 20c-8 50 10 100-4 150"/>
-                <path class="ill-pin" d="M172 46c-15 0-26 11-26 25 0 19 26 43 26 43s26-24 26-43c0-14-11-25-26-25Z"/>
-                <circle class="ill-pin-dot" cx="172" cy="70" r="9"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project__body">
-            <span class="tag-placeholder">Placeholder</span>
-            <h3>Local SEO for a neighbourhood clinic</h3>
-            <p>Set up the business profile, cleaned up listings and built a page for each service area.</p>
-            <ul class="chips" aria-label="Skills"><li>Local SEO</li><li>Listings</li></ul>
-            <p class="project__outcome">Outcome: add your result here</p>
-          </div>
-        </article>
-
-        <!-- PLACEHOLDER PROJECT 4 -->
-        <article class="project">
-          <div class="project__art project__art--cool">
-            <svg viewBox="0 0 320 190" role="img" aria-label="Product tiles beside a line that climbs upward">
-              <g class="ill">
-                <rect class="ill-card" x="28" y="28" width="58" height="58" rx="10"/><rect class="ill-card" x="96" y="28" width="58" height="58" rx="10"/>
-                <rect class="ill-card" x="28" y="96" width="58" height="58" rx="10"/><rect class="ill-card ill-card--accent" x="96" y="96" width="58" height="58" rx="10"/>
-                <rect class="ill-card" x="174" y="28" width="118" height="126" rx="12"/>
-                <path class="ill-line ill-line--accent" d="M190 134l22-18 18 8 22-30 24-24"/>
-                <path class="ill-line ill-line--accent" d="m262 70 14 0 0 14"/>
-              </g>
-            </svg>
-          </div>
-          <div class="project__body">
-            <span class="tag-placeholder">Placeholder</span>
-            <h3>Category pages for a fashion retailer</h3>
-            <p>Rewrote titles and descriptions and linked related categories so shoppers land on the right range.</p>
-            <ul class="chips" aria-label="Skills"><li>On-page SEO</li><li>E-commerce</li></ul>
-            <p class="project__outcome">Outcome: add your result here</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. About -->
-  <section class="section section--about" id="about" aria-labelledby="about-title">
-    <div class="wrap about__grid">
-      <!-- PHOTO SLOT: swap this tile for <img src="chloe.jpg" alt="Chloe Zheng" class="portrait__img"> -->
-      <div class="portrait" aria-hidden="true">
-        <span class="portrait__mono">CZ</span>
-        <span class="sticker sticker--portrait">Hi there</span>
-      </div>
-
-      <div class="about__text">
-        <h2 id="about-title">About Chloe</h2>
-        <span class="tag-placeholder">Placeholder bio</span>
-        <p class="about__lead">I’m Chloe, an SEO specialist. I like the detective side of search: working out why a good page isn’t ranking, then fixing it.</p>
-        <p class="about__body">Swap this paragraph for your own story: where you’ve worked, the kinds of sites you love working on, and anything that makes you, you.</p>
-
-        <h3 class="steps__title">How I work on an SEO project</h3>
-        <ol class="steps">
-          <li><span class="steps__n" aria-hidden="true">1</span><div><strong>Audit the site</strong><p>Crawl it, read the search data and list what’s holding it back.</p></div></li>
-          <li><span class="steps__n" aria-hidden="true">2</span><div><strong>Fix what matters first</strong><p>Start with the changes that move the most traffic for the least effort.</p></div></li>
-          <li><span class="steps__n" aria-hidden="true">3</span><div><strong>Grow and report</strong><p>Plan new content, track rankings and share progress in plain words.</p></div></li>
+    <div class="plate plate--peach hero__plate" aria-hidden="true">
+      <div class="serp">
+        <div class="serp__field">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <span class="serp__query" data-type-text="seo specialist">seo specialist</span><span class="serp__caret"></span>
+        </div>
+        <p class="serp__count">About 1 result</p>
+        <ol class="serp__list">
+          <li class="serp__row" data-slot="1"><span class="serp__pos">1</span><span class="serp__lines"><span class="ln ln--url"></span><span class="ln ln--title"></span><span class="ln"></span></span></li>
+          <li class="serp__row" data-slot="2"><span class="serp__pos">2</span><span class="serp__lines"><span class="ln ln--url"></span><span class="ln ln--title"></span><span class="ln"></span></span></li>
+          <li class="serp__row serp__row--me" data-slot="3"><span class="serp__pos">3</span><span class="serp__lines"><span class="serp__url">chloezheng.io</span><span class="serp__title">Chloe Zheng, SEO specialist</span><span class="ln ln--me"></span></span></li>
         </ol>
       </div>
     </div>
   </section>
 
+  <!-- 2. Statement -->
+  <section class="statement" aria-label="Introduction">
+    <div class="narrow">
+      <p class="statement__text">I help brands become the answer to what their customers are searching for. My work covers both sides of search: making sure search engines can read a site, and making every page worth finding.</p>
+      <a class="textlink" href="#work">View selected work <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 3. Work. Every project below is a PLACEHOLDER: replace the title, the line and the tags with your own. -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__head">
+      <h2 id="work-title">Selected SEO projects</h2>
+      <p class="label">Placeholder projects, to be replaced</p>
+    </div>
+
+    <div class="work__row">
+
+      <!-- PLACEHOLDER PROJECT 1 -->
+      <article class="project">
+        <div class="plate plate--blush project__plate">
+          <svg viewBox="0 0 240 300" role="img" aria-label="A site map where one page has been repaired">
+            <g class="fine">
+              <path d="M120 78v26M120 104H56v30M120 104v30M120 104h64v30M56 156v28M34 184h44M184 156v28M162 184h44"/>
+              <rect x="94" y="56" width="52" height="22"/>
+              <rect x="30" y="134" width="52" height="22"/><rect x="94" y="134" width="52" height="22"/>
+              <rect class="fine--accent" x="158" y="134" width="52" height="22"/>
+              <rect x="20" y="184" width="28" height="18"/><rect x="64" y="184" width="28" height="18"/>
+              <rect x="148" y="184" width="28" height="18"/><rect x="192" y="184" width="28" height="18"/>
+              <path d="m176 145 6 6 12-13"/>
+            </g>
+          </svg>
+        </div>
+        <p class="project__meta"><em>Technical SEO</em><span class="placeholder">Placeholder</span></p>
+        <h3>Technical audit for an online shop</h3>
+        <p class="project__line">Found the pages search engines could not crawl, fixed redirects and sped up the slowest templates.</p>
+      </article>
+
+      <!-- PLACEHOLDER PROJECT 2 -->
+      <article class="project">
+        <div class="plate plate--peach project__plate">
+          <svg viewBox="0 0 240 300" role="img" aria-label="A page of text with one phrase under a magnifying glass">
+            <g class="fine">
+              <rect x="52" y="54" width="120" height="170"/>
+              <path d="M70 80h70M70 100h84M70 114h76M70 142h52M70 160h80M70 174h64M70 192h72"/>
+              <rect class="fine--accent" x="68" y="134" width="58" height="16"/>
+              <circle cx="128" cy="142" r="30"/><path d="m149 163 30 30"/>
+            </g>
+          </svg>
+        </div>
+        <p class="project__meta"><em>Content strategy</em><span class="placeholder">Placeholder</span></p>
+        <h3>Content plan for a software blog</h3>
+        <p class="project__line">Researched what buyers search for and planned articles that answer those questions.</p>
+      </article>
+
+      <!-- PLACEHOLDER PROJECT 3 -->
+      <article class="project">
+        <div class="plate plate--terracotta project__plate">
+          <svg viewBox="0 0 240 300" role="img" aria-label="A street map with a pin on a local business">
+            <g class="fine fine--light">
+              <rect x="34" y="60" width="172" height="180"/>
+              <path d="M34 170c40-4 60-30 100-26s50 22 72 18M92 60c4 50-8 110 4 180M160 60c-6 60 8 120-2 180"/>
+              <path d="M126 96c-12 0-22 9-22 21 0 16 22 37 22 37s22-21 22-37c0-12-10-21-22-21Z"/>
+              <circle cx="126" cy="117" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <p class="project__meta"><em>Local SEO</em><span class="placeholder">Placeholder</span></p>
+        <h3>Local search for a neighbourhood clinic</h3>
+        <p class="project__line">Set up the business profile, cleaned up listings and built a page for each service area.</p>
+      </article>
+
+      <!-- PLACEHOLDER PROJECT 4 -->
+      <article class="project">
+        <div class="plate plate--cool project__plate">
+          <svg viewBox="0 0 240 300" role="img" aria-label="Product tiles beside a line that climbs upward">
+            <g class="fine">
+              <rect x="30" y="80" width="44" height="44"/><rect x="82" y="80" width="44" height="44"/>
+              <rect x="30" y="132" width="44" height="44"/><rect class="fine--accent" x="82" y="132" width="44" height="44"/>
+              <rect x="138" y="80" width="74" height="96"/>
+              <path d="m148 164 16-14 12 6 14-22 16-16M196 118h10v10"/>
+              <path d="M30 206h182"/>
+            </g>
+          </svg>
+        </div>
+        <p class="project__meta"><em>On-page SEO</em><span class="placeholder">Placeholder</span></p>
+        <h3>Category pages for a fashion retailer</h3>
+        <p class="project__line">Rewrote titles and descriptions and linked related ranges so shoppers land in the right place.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4. Approach -->
+  <section class="approach" id="approach" aria-labelledby="approach-title">
+    <div class="narrow">
+      <h2 id="approach-title" class="approach__title">How I work on an SEO project</h2>
+    </div>
+    <ol class="approach__steps">
+      <li><span class="approach__n">i.</span><h3>Audit the site</h3><p>Crawl it, read the search data and list what is holding it back.</p></li>
+      <li><span class="approach__n">ii.</span><h3>Fix what matters first</h3><p>Start with the changes that move the most traffic for the least effort.</p></li>
+      <li><span class="approach__n">iii.</span><h3>Grow and report</h3><p>Plan new content, track rankings and share progress in plain words.</p></li>
+    </ol>
+  </section>
+
+  <!-- 5. About -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <!-- PHOTO SLOT: swap this plate for <img src="chloe.jpg" alt="Chloe Zheng" class="about__photo"> -->
+    <div class="plate plate--terracotta about__plate" aria-hidden="true">
+      <span class="about__mono">CZ</span>
+    </div>
+    <div class="about__text">
+      <h2 id="about-title">About Chloe</h2>
+      <p class="about__lead">I’m Chloe, an SEO specialist. I enjoy the detective side of search: working out why a good page isn’t ranking, then fixing it.</p>
+      <p class="about__body"><span class="placeholder">Placeholder bio</span> Replace this with your own story: where you have worked, the kinds of sites you love working on, and what clients can expect from you.</p>
+      <a class="textlink" href="mailto:hello@chloezheng.io">Email me <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
 </main>
 
-<!-- 4. Contact and footer -->
-<footer class="closing" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="closing__main">
-      <h2 id="contact-title">Work with me on your site’s SEO</h2>
-      <p class="closing__lead">Hiring for an SEO role or need help with a project? Send me a note and tell me about your site.</p>
-      <a class="btn btn--light btn--xl" href="mailto:hello@chloezheng.io">Email me <svg class="btn__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
-    </div>
-    <div class="closing__legal">
-      <span class="brand brand--light"><span class="brand__dot" aria-hidden="true"></span>Chloe Zheng</span>
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#top">Back to top</a></nav>
-      <span>© <span data-year>2026</span> Chloe Zheng</span>
-    </div>
+<!-- 6. Contact and footer -->
+<footer class="footer" id="contact" aria-labelledby="contact-title">
+  <div class="footer__top">
+    <a href="#work">Work</a>
+    <a href="#top">Back to top</a>
+  </div>
+  <div class="footer__main">
+    <h2 id="contact-title" class="footer__title">Work with me on your site’s SEO</h2>
+    <a class="textlink textlink--light" href="mailto:hello@chloezheng.io">Email me <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="footer__mark" aria-hidden="true">C<span>Z</span></p>
+  <div class="footer__base">
+    <em>Chloe Zheng</em>
+    <em>SEO specialist</em>
+    <em>© <span data-year>2026</span></em>
   </div>
 </footer>
 
