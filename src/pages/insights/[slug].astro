@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { site } from '../../lib/site';
+
+// Only published articles get a page.
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', ({ data }) => !data.draft && !!data.published);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = `${site.url}/insights/${entry.id}/`;
+const article = {
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.published?.toISOString(),
+  dateModified: (d.updated ?? d.published)?.toISOString(),
+  author: { '@id': `${site.url}/#person` },
+  mainEntityOfPage: url,
+  inLanguage: 'en-AU',
+};
+---
+<Base
+  title={`${d.title}: ${site.name}`}
+  description={d.description}
+  ogType="article"
+  schema={[article, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights/' }, { name: d.title, path: `/insights/${entry.id}/` }])]}
+>
+  <PageHead label="Insights" title={d.title} lead={d.description}>
+    <p class="label">
+      Published <time datetime={d.published!.toISOString()}>{fmt(d.published!)}</time>
+      {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time></>}
+    </p>
+  </PageHead>
+  <section class="section" aria-label="Article">
+    <div class="split">
+      <nav aria-label="On this page">
+        {headings.filter((h) => h.depth === 2).length > 0 && (
+          <ul class="rule-list">{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        )}
+      </nav>
+      <article class="prose"><Content /></article>
+    </div>
+  </section>
+  <section class="section section--white" aria-label="About the author">
+    <div class="split">
+      <h2 class="h2">About the author</h2>
+      <div class="split__body">
+        <p>{site.name} is {site.jobTitle} at {site.employer} in {site.city}. She leads SEO and GEO for client accounts and has worked on 11 site migrations.</p>
+        <a class="textlink" href="/about/">Read my experience <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Serp from '../components/Serp.astro';
 import { linkedinHref, site } from '../lib/site';
+import { timeline, industries, tools, education } from '../lib/career';
 
 const featured = (await getCollection('work')).find((w) => w.data.featured);
 // The AI visibility piece leads: it serves the job search best (brief, open questions).
@@ -59,13 +60,7 @@ const steps = [
   { name: 'Monitoring', text: 'Track crawl errors, rankings and traffic for weeks after.' },
 ];
 
-const timeline = [
-  { when: 'Now', role: `${site.jobTitle}, ${site.employer}`, note: 'Formerly Indago Digital. I lead SEO and GEO for client accounts and run a three-person team.' },
-  { when: 'Since Dec 2021', role: `Founder, ${site.consultancy}`, note: 'SEO specialist work and marketing advisory alongside my agency role.' },
-  { when: 'Since Mar 2019', role: 'Agency SEO', note: 'Search for brands in recruitment, travel, finance, retail and health.' },
-  { when: 'Earlier', role: 'Havas Media Group', note: 'Media agency experience before moving into search.' },
-  { when: 'From Jul 2017', role: 'Apple Specialist', note: 'Where I learnt to explain technology simply.' },
-];
+
 
 const title = `${site.name}: SEO and AI search director in Sydney`;
 const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 site migrations, AI visibility benchmarking, and about eight years in search and digital.';
@@ -170,9 +165,9 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
       ))}
     </ol>
     <div class="facts">
-      <div><h3 class="h3">Industries</h3><p>Recruitment, foreign exchange and travel, superannuation, insolvency and debt, grocery and retail, health, and eCommerce.</p></div>
-      <div><h3 class="h3">Tools</h3><p>GA4, Google Search Console, Ahrefs and HubSpot, plus AI visibility tracking.</p></div>
-      <div><h3 class="h3">Education</h3><p>UNSW: Bachelor of Commerce (Finance) and Media (PR and Advertising). HSBC x FINSOC Women in Finance.</p></div>
+      <div><h3 class="h3">Industries</h3><p>{industries}</p></div>
+      <div><h3 class="h3">Tools</h3><p>{tools}</p></div>
+      <div><h3 class="h3">Education</h3><p>{education}</p></div>
     </div>
     <div class="section__foot"><a class="textlink" href="/about/">View my full experience <span aria-hidden="true">→</span></a></div>
   </section>

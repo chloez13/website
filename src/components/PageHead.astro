@@ -1,0 +1,11 @@
+---
+// The top of every inner page: a small label, the one h1 and a lead line.
+interface Props { label?: string; title: string; lead?: string }
+const { label, title, lead } = Astro.props;
+---
+<header class="page-head">
+  {label && <p class="label">{label}</p>}
+  <h1 class="page-head__title">{title}</h1>
+  {lead && <p class="page-head__lead">{lead}</p>}
+  <slot />
+</header>

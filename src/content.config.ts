@@ -12,6 +12,7 @@ const work = defineCollection({
     service: z.enum(['Site migration', 'AI visibility', 'SEO strategy']),
     summary: z.string(),
     result: z.string().optional(),
+    duration: z.string().optional(),
     tools: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),

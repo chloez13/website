@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Drawing from '../../components/Drawing.astro';
+import Faq from '../../components/Faq.astro';
+import { services, type Service } from '../../lib/services';
+import { breadcrumbSchema, faqSchema, professionalServiceSchema } from '../../lib/schema';
+import { site } from '../../lib/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Base
+  title={`${s.title}: ${site.consultancy}`}
+  description={s.lead}
+  schema={[
+    professionalServiceSchema(),
+    faqSchema(s.faq),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path: `/services/${s.slug}/` }]),
+  ]}
+>
+  <section class="hero" aria-labelledby="svc-title">
+    <div class="hero__text">
+      <p class="label" style="margin-bottom:24px">{s.name}</p>
+      <h1 id="svc-title" class="page-head__title">{s.title}</h1>
+      <p class="hero__lead">{s.lead}</p>
+      <div class="hero__actions">
+        <a class="textlink" href={`/contact/?service=${s.slug}`}>Enquire about this service <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class:list={['plate', `plate--${s.plate}`, 'hero__plate', 'svc__plate']}><Drawing kind={s.drawing} light={s.plate === 'terracotta'} /></div>
+  </section>
+
+  <section class="section" aria-labelledby="who-title">
+    <div class="split">
+      <h2 id="who-title" class="h2">Who it suits</h2>
+      <div class="split__body"><p>{s.forWho}</p></div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="inc-title">
+    <div class="section__head"><h2 id="inc-title" class="h2">{s.includedTitle}</h2></div>
+    <ol class="areas svc__list">
+      {s.included.map((it, i) => (
+        <li class="area">
+          <span class="area__n">{['i.', 'ii.', 'iii.', 'iv.', 'v.'][i]}</span>
+          <h3 class="h3">{it.name}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="proof-title">
+    <div class="split">
+      <h2 id="proof-title" class="h2">Track record</h2>
+      <div class="split__body"><ul class="rule-list">{s.proof.map((p) => <li>{p}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <Faq items={s.faq} />
+
+  <section class="section section--white" aria-label="Other services">
+    <div class="split">
+      <h2 class="h2">Other services</h2>
+      <div class="split__body">
+        {others.map((o) => <a class="textlink" href={`/services/${o.slug}/`}>{o.name} <span aria-hidden="true">→</span></a>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .svc__plate :global(svg) { width: min(70%, 440px); height: auto; }
+  .svc__list { grid-template-columns: repeat(var(--n, 3), 1fr); }
+  @media (min-width: 1024px) { .svc__list:has(> li:nth-child(4)) { --n: 4; } .svc__list:has(> li:nth-child(5)) { --n: 5; } }
+  @media (max-width: 1023px) { .svc__list { grid-template-columns: 1fr; } }
+</style>

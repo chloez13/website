@@ -34,16 +34,16 @@ npm run check    # type check
 1. [x] Plan (agreed in chat)
 2. [x] Scaffold: layout, nav, footer, SEO head, JSON-LD, sitemap, robots.txt, llms.txt, RSS, 404
 3. [x] Home page, ready for Chloe's review
-4. [ ] Remaining pages: services (three service pages), work and case study template, about/experience, insights, contact, privacy
+4. [x] Remaining pages: services (three service pages), work and case study template, about/experience, insights, contact, privacy
 5. [ ] Quality pass: Lighthouse on mobile, structured-data validation, link check, keyboard test, OG images
 6. [ ] Deploy: Cloudflare Pages preview, DNS, Search Console and Bing Webmaster Tools
 
 ## Open TODOs (Chloe to supply or confirm)
 
 - [ ] LinkedIn URL: set `linkedin` in `src/lib/site.ts`. Until then, "Connect on LinkedIn" links to /contact/.
-- [ ] Contact email: set `email` in `src/lib/site.ts`.
+- [ ] Contact email: set `email` in `src/lib/site.ts`. **Needed before launch:** /contact/ shows a TODO until LinkedIn or email is set.
 - [ ] The 45 → 85 domain-merge result: confirm what it counts. It's left out until then.
-- [ ] Case study text for both case studies (`[TODO]` markers in `src/content/work/`).
+- [ ] Case study detail: both case studies show only confirmed facts. Add the challenge and approach (hidden `[TODO]` comments in `src/content/work/`).
 - [ ] Article drafts: three outlines in `src/content/insights/`. The AI visibility piece comes first.
 - [ ] Pricing on service pages: "from" prices, or "enquire for pricing" (the default).
 - [ ] Booking link (Cal.com or Calendly), if consulting calls are wanted later.

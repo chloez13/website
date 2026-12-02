@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { linkedinHref } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const others = (await getCollection('work')).filter((w) => w.id !== entry.id).slice(0, 1);
+---
+<Base
+  title={`${d.title}: case study by Chloe Zheng`}
+  description={d.summary}
+  ogType="article"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: d.title, path: `/work/${entry.id}/` }])]}
+>
+  <PageHead label={`Case study · ${d.service}`} title={d.title} lead={d.summary} />
+
+  <dl class="facts-row">
+    <div><dt class="label">Client</dt><dd>{d.client}</dd></div>
+    <div><dt class="label">Service</dt><dd>{d.service}</dd></div>
+    <div><dt class="label">{d.result ? 'Result' : 'Role'}</dt><dd>{d.result ?? d.duration}</dd></div>
+    <div><dt class="label">Tools</dt><dd>{d.tools.join(', ')}</dd></div>
+  </dl>
+
+  <section class="section" aria-label="Case study">
+    <div class="split">
+      <div><a class="textlink" href="/work/">All case studies <span aria-hidden="true">→</span></a></div>
+      <article class="prose"><Content /></article>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-label="Next">
+    <div class="split">
+      <h2 class="h2">More work</h2>
+      <div class="split__body">
+        {others.map((o) => (<a class="textlink" href={`/work/${o.id}/`}>{o.data.title} <span aria-hidden="true">→</span></a>))}
+        <a class="textlink" href={linkedinHref()}>Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

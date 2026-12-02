@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+const updated = '2 December 2026';
+---
+<Base
+  title={`Privacy policy: ${site.name}`}
+  description={`How ${site.name}’s website handles personal information, under the Australian Privacy Principles.`}
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Privacy', path: '/privacy/' }])]}
+>
+  <PageHead label="Privacy" title="Privacy policy" lead={`Last updated ${updated}.`} />
+  <section class="section" aria-label="Policy">
+    <div class="split">
+      <div></div>
+      <article class="prose">
+        <p>This website belongs to {site.name}, {site.city}, {site.country}. I handle personal information in line with the Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth).</p>
+        <h2>What this site collects</h2>
+        <p>This site does not use cookies, analytics or tracking scripts, and it has no forms. Your browser connects to the site’s host, which keeps standard server logs (such as IP address and pages requested) for security and reliability.</p>
+        <h2>When you contact me</h2>
+        <p>If you email me or message me on LinkedIn, I receive your name, contact details and anything you choose to tell me. I use this only to reply to you and to discuss the work or role you contacted me about. I do not sell it or share it for marketing.</p>
+        <h2>Your rights</h2>
+        <p>You can ask to see or correct the personal information I hold about you, or ask me to delete it, by contacting me through the <a href="/contact/">contact page</a>. If you are unhappy with how I handle a privacy matter, you can contact the Office of the Australian Information Commissioner (OAIC).</p>
+        <h2>Changes</h2>
+        <p>If this site adds analytics or a contact form, this policy will be updated first.</p>
+      </article>
+    </div>
+  </section>
+</Base>

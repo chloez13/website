@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const order = ['measuring-ai-visibility', 'migration-checklist', 'hreflang-essentials'];
+const posts = (await getCollection('insights')).sort((a, b) => {
+  if (a.data.published && b.data.published) return b.data.published.valueOf() - a.data.published.valueOf();
+  return order.indexOf(a.id) - order.indexOf(b.id);
+});
+const fmt = (d: Date) => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Insights: writing on AI search and SEO by Chloe Zheng"
+  description="Writing on measuring AI search visibility, site migrations and technical SEO for Australian and New Zealand sites."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights/' }])]}
+>
+  <PageHead
+    label="Insights"
+    title="Writing on AI search"
+    lead="How to measure what AI assistants say about a brand, and how to move a website without losing the traffic it has earned."
+  />
+  <section class="section" aria-label="Articles">
+    <ul class="posts">
+      {posts.map((p) => (
+        <li class="post">
+          <p class="post__meta"><em>{p.data.draft ? 'In progress' : fmt(p.data.published!)}</em></p>
+          {p.data.draft
+            ? <h2 class="post__title">{p.data.title}</h2>
+            : <h2 class="post__title"><a href={`/insights/${p.id}/`}>{p.data.title}</a></h2>}
+          <p>{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .post__title { font-size: 26px; line-height: 1.15; letter-spacing: -.015em; font-weight: 400; }
+  .post__title a { text-decoration: none; }
+  .post__title a:hover { text-decoration: underline; text-underline-offset: 5px; }
+</style>

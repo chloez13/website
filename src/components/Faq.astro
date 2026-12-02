@@ -1,0 +1,12 @@
+---
+// Visible FAQ. Pages build FAQPage JSON-LD from the same array (see lib/schema.ts faqSchema),
+// so the structured data always matches what is on the page.
+interface Props { items: { q: string; a: string }[]; title?: string }
+const { items, title = 'Questions' } = Astro.props;
+---
+<section class="section" aria-labelledby="faq-title">
+  <div class="section__head"><h2 id="faq-title" class="h2">{title}</h2></div>
+  <dl class="faq">
+    {items.map((f) => (<div class="faq__item"><dt>{f.q}</dt><dd>{f.a}</dd></div>))}
+  </dl>
+</section>

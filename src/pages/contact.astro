@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+// Channels appear only once they are set in src/lib/site.ts.
+const channels = [
+  site.linkedin && { label: 'LinkedIn', text: 'Connect or message me', href: site.linkedin },
+  site.email && { label: 'Email', text: site.email, href: `mailto:${site.email}` },
+].filter(Boolean) as { label: string; text: string; href: string }[];
+---
+<Base
+  title={`Contact ${site.name}`}
+  description={`Get in touch with ${site.name}, SEO and AI search director in ${site.city}, about director roles or consulting projects.`}
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }])]}
+>
+  <PageHead
+    label="Contact"
+    title="Get in touch"
+    lead="For SEO and AI search director roles, the best first step is LinkedIn. For consulting projects, email me with a line about your site and what you need."
+  />
+  <section class="section" aria-label="Ways to reach me">
+    <div class="split">
+      <h2 class="h2">Reach me</h2>
+      <div class="split__body">
+        {channels.length > 0 ? (
+          <ul class="contact-list">
+            {channels.map((c) => (
+              <li><span class="label">{c.label}</span><a href={c.href} rel={c.label === 'LinkedIn' ? 'me noopener' : undefined}>{c.text}</a></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="todo">[TODO: add LinkedIn URL and email in src/lib/site.ts]</p>
+        )}
+        <p>I’m based in {site.city} and work with businesses across Australia.</p>
+      </div>
+    </div>
+  </section>
+</Base>

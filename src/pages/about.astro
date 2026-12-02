@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, linkedinHref } from '../lib/site';
+import { timeline, industries, tools, education, migrations } from '../lib/career';
+import { breadcrumbSchema } from '../lib/schema';
+
+const led = migrations.filter((m) => m.role === 'Led').length;
+
+const principles = [
+  { title: 'Protect what already works', text: 'Before anything changes, I benchmark the traffic and rankings a site has, so we know exactly what a migration or redesign must keep.' },
+  { title: 'Measure what AI assistants say', text: 'Rankings are only part of visibility now. I track citations, share of voice and recommendation signals across AI assistants.' },
+  { title: 'Explain it plainly', text: 'Senior stakeholders get the decision, the risk and the number, not the jargon.' },
+  { title: 'Automate the repeat work', text: 'I build Claude skills that produce monthly SEO reports and branded decks, so the team spends its time on the thinking.' },
+];
+---
+<Base
+  title={`Experience: ${site.name}, SEO and AI search director`}
+  description="Chloe Zheng’s experience: SEO Director at Alley Group in Sydney, 11 site migrations, AI visibility benchmarking, and a path from Apple to agency search."
+  ogType="profile"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Experience', path: '/about/' }])]}
+>
+  <PageHead
+    label="Experience"
+    title="Search leadership, from migrations to AI answers"
+    lead={`I’m ${site.jobTitle} at ${site.employer} in ${site.city}. I’ve spent about eight years in search and customer-facing digital, and I’ve worked on 11 site migrations.`}
+  >
+    <div class="hero__actions">
+      <a class="textlink" href={linkedinHref()}>Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      <a class="textlink" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="split">
+      <h2 id="story-title" class="h2">My path into search</h2>
+      <div class="split__body">
+        <p>I started as an Apple Specialist in 2017, helping customers make sense of technology face to face. That habit of explaining things simply has stayed with me.</p>
+        <p>After time at Havas Media Group, I moved into agency SEO in 2019. Today I lead SEO and GEO at {site.employer} ({site.employerNote}) for clients in recruitment, travel money, superannuation and insolvency, and I run a three-person SEO team.</p>
+        <p>In December 2021 I founded {site.consultancy}, where I take on specialist SEO work and marketing advisory.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="timeline-title">
+    <div class="section__head"><h2 id="timeline-title" class="h2">Roles</h2></div>
+    <ol class="timeline">
+      {timeline.map((t) => (
+        <li><span class="timeline__when">{t.when}</span><span class="timeline__role">{t.role}</span><span class="timeline__note">{t.note}</span></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="migrations-title">
+    <div class="section__head">
+      <h2 id="migrations-title" class="h2">11 site migrations</h2>
+      <p class="label">{led} led, {migrations.length - led + 1} supported</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Role</th><th scope="col">Business</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {migrations.map((m) => (
+            <tr><td>{m.role}</td><td>{m.business}</td><td>{m.type}</td><td>{m.status}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="section__foot"><p class="label">Clients are described by industry, not named.</p></div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="how-title">
+    <div class="section__head"><h2 id="how-title" class="h2">How I work</h2></div>
+    <ul class="areas">
+      {principles.map((p, i) => (
+        <li class="area">
+          <span class="area__n">{['i.', 'ii.', 'iii.', 'iv.'][i]}</span>
+          <h3 class="h3">{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="background-title">
+    <div class="section__head"><h2 id="background-title" class="h2">Background</h2></div>
+    <div class="facts" style="padding-top:0">
+      <div><h3 class="h3">Industries</h3><p>{industries}</p></div>
+      <div><h3 class="h3">Tools</h3><p>{tools}</p></div>
+      <div><h3 class="h3">Education</h3><p>{education}</p></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .areas { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1023px) { .areas { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .areas { grid-template-columns: 1fr; } }
+</style>
