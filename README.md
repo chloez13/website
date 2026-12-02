@@ -29,6 +29,24 @@ npm run check    # type check
 - **Article:** add `src/content/insights/<slug>.mdx`. It stays `draft: true` until it's ready. Set `draft: false` and `published` to publish.
 - **Facts used across the site** (role, employer, LinkedIn, email) live in `src/lib/site.ts`.
 
+## Deploying to Cloudflare Pages
+
+One-time setup (Chloe, in the Cloudflare dashboard):
+
+1. Go to **Workers & Pages → Create → Pages → Connect to Git**, then authorise GitHub and pick `chloez13/website`.
+2. Set the **production branch**. Until the site is merged into `main`, use `claude/peaceful-mendel-4nl3iy`.
+3. **Framework preset:** Astro. **Build command:** `npm run build`. **Output directory:** `dist`. The Node version comes from `.node-version` (22).
+4. **Save and deploy.** You get a `*.pages.dev` address. Every other branch gets its own preview address.
+5. **Custom domain:** in the project, go to **Custom domains → Set up a domain** and enter `chloezheng.io`, then `www.chloezheng.io`.
+   - If the domain's DNS is already on Cloudflare, the records are added for you.
+   - Otherwise, add a `CNAME` record for `www` pointing to `<project>.pages.dev` at your registrar. For the bare domain, move DNS to Cloudflare, or use your registrar's CNAME-flattening or ALIAS record.
+6. Redirect `www` to the bare domain (or the reverse) with a Bulk Redirect, so there is one canonical host (`https://chloezheng.io/`).
+
+After launch:
+
+- Verify the domain in Google Search Console and Bing Webmaster Tools with a DNS TXT record, then submit `https://chloezheng.io/sitemap-index.xml`.
+- `public/_headers` sets security headers and long caching for build assets. Cloudflare serves `404.html` for unknown URLs automatically.
+
 ## Build progress
 
 1. [x] Plan (agreed in chat)
@@ -36,7 +54,7 @@ npm run check    # type check
 3. [x] Home page, ready for Chloe's review
 4. [x] Remaining pages: services (three service pages), work and case study template, about/experience, insights, contact, privacy
 5. [ ] Quality pass: Lighthouse on mobile, structured-data validation, link check, keyboard test, OG images
-6. [ ] Deploy: Cloudflare Pages preview, DNS, Search Console and Bing Webmaster Tools
+6. [ ] Deploy: Cloudflare Pages (repo ready: see "Deploying to Cloudflare Pages"), DNS, Search Console and Bing Webmaster Tools
 
 ## Open TODOs (Chloe to supply or confirm)
 
