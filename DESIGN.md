@@ -3,16 +3,20 @@
 The site is styled as a search results page where Chloe is the top result. It should feel warm and playful.
 
 ## Colour
+Palette from Chloe's reference image (blush, peach, terracotta, white, light grey, cool grey). Contrast follows that image's guide: dark text on blush, white and light grey; white text only on terracotta.
+
 | Token | Hex | Job |
 |---|---|---|
-| `--yellow` | #FFC93C | hero and nav ground, light button on blue |
-| `--ground` | #FFFBF3 | reading sections |
-| `--surface` | #FFF1D6 | about band, chips |
-| `--ink` | #1F1A15 | text, 2px outlines |
-| `--ink-2` | #4A4038 | secondary text |
-| `--blue` | #1650D8 | primary action, result titles, contact band |
-| `--green` | #0E7A47 | URLs, outcomes, rank #1 |
-| `--coral` | #FF6B4A | stickers, brand dot, portrait tile |
+| `--blush` | #F9EEEB | hero and nav ground, chips, placeholder tag |
+| `--white` | #FFFFFF | page ground, cards |
+| `--grey-light` | #F2F2F2 | about band, card bars |
+| `--peach` | #E7B8A1 | stickers, portrait tile, illustration grounds (no body text on it) |
+| `--grey-cool` | #C4C8CB | illustration grounds and bars (no body text on it) |
+| `--terracotta` | #D28660 | shapes and fills only: white text on it is 2.9:1 |
+| `--terracotta-deep` | #AD5E3A | buttons, contact band, h1, outcome lines: white on it is 4.7:1 |
+| `--terracotta-deeper` | #934C2D | button hover, placeholder tag text |
+| `--ink` | #433A36 | text, 2px outlines (11:1 on white) |
+| `--ink-2` | #6B605B | secondary text (5.3:1 or more on every light ground) |
 
 ## Type
 - Bricolage Grotesque, weight 600, for headings, with tight tracking (-0.02 to -0.035em).

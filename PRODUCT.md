@@ -30,6 +30,7 @@ A portfolio for an SEO specialist that behaves like the thing she works on: sear
 ## Brand Commitments
 
 - Feel: warm and playful (Chloe's choice).
+- Colours: Chloe's reference palette of blush, peach, terracotta, white, light grey and cool grey, with dark text on light grounds and white text only on terracotta.
 
 ## Evidence on Hand
 
