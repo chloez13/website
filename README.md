@@ -58,7 +58,7 @@ After launch:
 
 ## Open TODOs (Chloe to supply or confirm)
 
-- [ ] LinkedIn URL: set `linkedin` in `src/lib/site.ts`. Until then, "Connect on LinkedIn" links to /contact/.
+- [x] LinkedIn URL: added.
 - [ ] Contact email: set `email` in `src/lib/site.ts`. **Needed before launch:** /contact/ shows a TODO until LinkedIn or email is set.
 - [ ] The 45 → 85 domain-merge result: confirm what it counts. It's left out until then.
 - [ ] Case study detail: both case studies show only confirmed facts. Add the challenge and approach (hidden `[TODO]` comments in `src/content/work/`).

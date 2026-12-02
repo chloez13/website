@@ -16,7 +16,7 @@ export const site = {
     'Chloe Zheng is an SEO and AI search director in Sydney. She leads high-stakes site migrations and measures what AI assistants say about a brand.',
 
   // [TODO] Chloe to supply. While these are null, the links fall back to the contact page.
-  linkedin: null as string | null,
+  linkedin: 'https://www.linkedin.com/in/chloe-zheng/' as string | null,
   email: null as string | null,
 } as const;
 

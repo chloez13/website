@@ -18,7 +18,9 @@ const channels = [
   <PageHead
     label="Contact"
     title="Get in touch"
-    lead="For SEO and AI search director roles, the best first step is LinkedIn. For consulting projects, email me with a line about your site and what you need."
+    lead={site.email
+      ? 'For SEO and AI search director roles, the best first step is LinkedIn. For consulting projects, email me with a line about your site and what you need.'
+      : 'The best way to reach me is a message on LinkedIn, whether it’s about an SEO and AI search director role or a consulting project. A line about your site or team helps.'}
   />
   <section class="section" aria-label="Ways to reach me">
     <div class="split">
