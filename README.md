@@ -11,7 +11,7 @@ The personal website of Chloe Zheng, SEO and AI search director in Sydney. It's 
 - [Astro](https://astro.build) 7 and TypeScript, with static output. Every page is plain HTML that works without JavaScript.
 - MDX content collections hold case studies (`src/content/work/`) and articles (`src/content/insights/`).
 - Plain CSS with design tokens lives in `src/styles/global.css`.
-- Fonts are self-hosted via Fontsource, Latin subset only: Hanken Grotesk 300/400/500 and EB Garamond italic.
+- Fonts are self-hosted via Fontsource, Latin subset only: Hanken Grotesk 300/400/500, EB Garamond italic and Barlow Condensed 600 (wordmark).
 - Generated at build time: `sitemap-index.xml`, `robots.txt` (allows AI crawlers), `llms.txt` and `rss.xml`.
 
 ## Local development
