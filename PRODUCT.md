@@ -30,8 +30,8 @@ A portfolio for an SEO specialist that behaves like the thing she works on: sear
 
 ## Brand Commitments
 
-- Feel: warm and playful (Chloe's choice).
-- Colours: Chloe's reference palette of blush, peach, terracotta, white, light grey and cool grey, with dark text on light grounds and white text only on terracotta.
+- Feel: professional, with a bit of personality from the type rather than colour (Chloe's choice, 2026-12-03; replaces "warm and playful").
+- Colours: colour-free. Neutral off-white ground, near-black ink, greige and graphite plates; no cream or terracotta (the earlier palette read as "too Claude"). Inspired by cgc.global and intothegloss.com: colour comes only from imagery.
 
 ## Evidence on Hand
 

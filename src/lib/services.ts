@@ -6,7 +6,7 @@ export type Service = {
   name: string;
   title: string;
   lead: string;
-  plate: 'peach' | 'cool' | 'terracotta';
+  plate: 'stone' | 'cool' | 'graphite';
   drawing: 'migration' | 'ai' | 'strategy';
   forWho: string;
   includedTitle: string;
@@ -21,7 +21,7 @@ export const services: Service[] = [
     name: 'Site migrations',
     title: 'SEO for site migrations and replatforms',
     lead: 'Moving to a new platform, domain or design without losing the search traffic you have built. I have worked on 11 migrations and led seven of them.',
-    plate: 'peach',
+    plate: 'stone',
     drawing: 'migration',
     forWho: 'Marketing managers at Australian businesses planning a replatform, a redesign or a domain merge, and agencies that need senior migration support.',
     includedTitle: 'How I run a migration',
@@ -77,7 +77,7 @@ export const services: Service[] = [
     name: 'SEO strategy and advisory',
     title: 'SEO strategy and senior advisory',
     lead: 'Senior SEO thinking for in-house teams and agencies, on a retainer or for a defined project.',
-    plate: 'terracotta',
+    plate: 'graphite',
     drawing: 'strategy',
     forWho: 'In-house marketing teams without a senior SEO lead, and agencies that need senior overflow support.',
     includedTitle: 'Ways to work together',
