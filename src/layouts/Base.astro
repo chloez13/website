@@ -24,14 +24,24 @@ interface Props {
 const { title, description, schema = [], ogType = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const jsonLd = JSON.stringify(graph(personSchema(), websiteSchema(), ...schema));
-// Google Analytics loads only in production builds, so local dev visits are never counted.
-const gaId = import.meta.env.PROD ? site.gaMeasurementId : null;
+// Google Tag Manager loads only in production builds, so local dev visits are never counted.
+const gtmId = import.meta.env.PROD ? site.gtmContainerId : null;
 ---
 <!doctype html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {gtmId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      </script>
+    </>
+  )}
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
@@ -49,12 +59,6 @@ const gaId = import.meta.env.PROD ? site.gaMeasurementId : null;
   <link rel="alternate" type="application/rss+xml" title={`${site.name}: insights`} href="/rss.xml">
   <meta name="theme-color" content="#F2F1EE">
   {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification}>}
-  {gaId && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-      <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`} />
-    </>
-  )}
   <script type="application/ld+json" set:html={jsonLd} />
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>

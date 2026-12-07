@@ -19,9 +19,10 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/chloe-zheng/' as string | null,
   email: null as string | null,
 
-  // Google Analytics 4 measurement ID, e.g. 'G-ABC123XYZ9'. While null, no Google tag
-  // loads and the privacy policy says the site sets no cookies.
-  gaMeasurementId: null as string | null,
+  // Google Tag Manager container ID. Google Analytics 4 is set up inside this container
+  // (GTM → Tags), not in the site code. While null, no Google tag loads and the privacy
+  // policy says the site sets no cookies.
+  gtmContainerId: 'GTM-WG49VKSP' as string | null,
   // Google Search Console HTML-tag verification code (the content="..." value only).
   // Not needed if the domain is verified by DNS through Cloudflare (the recommended route).
   googleSiteVerification: null as string | null,

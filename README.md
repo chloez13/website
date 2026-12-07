@@ -49,13 +49,17 @@ Both are off until their IDs are set in `src/lib/site.ts`. Nothing loads while t
 3. Once verified, open **Sitemaps** and submit `https://chloezheng.io/sitemap-index.xml`.
 4. Fallback only: if DNS verification is not possible, use a **URL prefix** property with the **HTML tag** method and put the `content` value in `googleSiteVerification` in `src/lib/site.ts`.
 
-**Google Analytics 4:**
+**Google Tag Manager and Google Analytics 4:**
 
-1. Go to https://analytics.google.com → Admin → **Create → Property**. Name it `chloezheng.io`, time zone Australia/Sydney, currency AUD.
-2. Add a **Web** data stream for `https://chloezheng.io`. Leave Enhanced measurement on.
-3. Copy the **Measurement ID** (`G-XXXXXXXXXX`) into `gaMeasurementId` in `src/lib/site.ts` and push. The tag loads only in production builds, and the privacy policy adds its Google Analytics section automatically.
-4. Recommended settings: Admin → Data retention → **14 months**; Admin → Data collection → leave **Google signals off** (no advertising use, which matches the privacy policy).
-5. Link the two: GA Admin → Product links → **Search Console links** → choose the `chloezheng.io` property and the web stream. Search queries then show in GA under Reports → Search Console (publish the collection in Library if it is hidden).
+The site loads Tag Manager container `GTM-WG49VKSP` (`gtmContainerId` in `src/lib/site.ts`), in production builds only. GA4 is configured inside Tag Manager, not in the code:
+
+1. In https://analytics.google.com create the property (time zone Australia/Sydney, currency AUD) and a **Web** data stream for `https://chloezheng.io`. Copy its **Measurement ID** (`G-…`).
+2. In https://tagmanager.google.com open the container → **Tags → New → Google Tag**, paste the Measurement ID, trigger **Initialization – All Pages**, save.
+3. Click **Preview** to check the tag fires on chloezheng.io, then **Submit → Publish**. Nothing reaches GA until the container is published.
+4. Recommended GA settings: Admin → Data retention → **14 months**; leave **Google signals off** (no advertising use, which matches the privacy policy).
+5. Link Search Console: GA Admin → Product links → **Search Console links**.
+
+The privacy policy shows its Google Analytics section whenever `gtmContainerId` is set. If the container ever holds tags other than GA4, update the policy to match.
 
 ## Build progress
 
@@ -64,7 +68,7 @@ Both are off until their IDs are set in `src/lib/site.ts`. Nothing loads while t
 3. [x] Home page, ready for Chloe's review
 4. [x] Remaining pages: services (three service pages), work and case study template, about/experience, insights, contact, privacy
 5. [ ] Quality pass: Lighthouse on mobile, structured-data validation, link check, keyboard test, OG images
-6. [ ] Deploy: Cloudflare Worker `website` connected; custom domain, Search Console, Analytics and Bing Webmaster Tools still to do (code for Search Console and GA4 is in; IDs needed)
+6. [ ] Deploy: Cloudflare Worker `website` connected; custom domain, Search Console, Analytics and Bing Webmaster Tools still to do (Tag Manager container is in the code; GA4 tag to be published inside it)
 
 ## Open TODOs (Chloe to supply or confirm)
 
@@ -74,7 +78,7 @@ Both are off until their IDs are set in `src/lib/site.ts`. Nothing loads while t
 - [ ] Case study detail: both case studies show only confirmed facts. Add the challenge and approach (hidden `[TODO]` comments in `src/content/work/`).
 - [ ] Article drafts: three outlines in `src/content/insights/`. The AI visibility piece comes first.
 - [ ] Pricing on service pages: "from" prices, or "enquire for pricing" (the default).
-- [ ] Google Analytics 4 Measurement ID (`G-…`) for `gaMeasurementId` in `src/lib/site.ts`. Search Console needs no code if verified by DNS.
+- [ ] Publish a GA4 Google Tag inside Tag Manager container `GTM-WG49VKSP`. Search Console needs no code if verified by DNS.
 - [ ] Booking link (Cal.com or Calendly), if consulting calls are wanted later.
 - [ ] Optional: ABN for the footer; testimonials only with written permission.
 
