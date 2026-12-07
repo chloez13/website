@@ -2,14 +2,15 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Serp from '../components/Serp.astro';
+import GeoMethod from '../components/GeoMethod.astro';
 import { linkedinHref, site } from '../lib/site';
 import { timeline, industries, tools, education } from '../lib/career';
 
 const featured = (await getCollection('work')).find((w) => w.data.featured);
-// The AI visibility piece leads: it serves the job search best (brief, open questions).
+// Published articles come first, then drafts in this order.
 const postOrder = ['measuring-ai-visibility', 'migration-checklist', 'hreflang-essentials'];
 const posts = (await getCollection('insights'))
-  .sort((a, b) => postOrder.indexOf(a.id) - postOrder.indexOf(b.id))
+  .sort((a, b) => Number(a.data.draft) - Number(b.data.draft) || postOrder.indexOf(a.id) - postOrder.indexOf(b.id))
   .slice(0, 3);
 
 const proof = [
@@ -33,11 +34,11 @@ const areas = [
   {
     n: 'ii.',
     title: 'AI visibility (GEO)',
-    line: 'Measuring how often AI assistants cite and recommend a brand, and growing it.',
+    line: 'Strategy and measurement for how AI assistants mention, cite and recommend a brand.',
     points: [
-      'Citations, share of voice and recommendation signals',
+      'A four-rule method for measuring AI visibility',
+      'KPIs for AI Overview citations, share of voice and AI traffic',
       'Benchmarks for a recruitment business across AU and NZ',
-      'Reporting that senior stakeholders can act on',
     ],
   },
   {
@@ -76,8 +77,15 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
         <a class="textlink" href={linkedinHref()}>Connect on LinkedIn <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="plate plate--peach hero__plate">
+    <div class="plate plate--stone hero__plate">
       <Serp query="seo director sydney" title="Chloe Zheng, SEO Director" />
+    </div>
+  </section>
+
+  <section class="section" aria-label="Introduction">
+    <div class="statement">
+      <p class="statement__text">I make technical search simple for senior stakeholders. My work protects the traffic a business already has when its website changes, and measures how visible it is in AI answers, not just in rankings.</p>
+      <a class="textlink" href="/about/">Read my experience <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -88,13 +96,6 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
         <p class="proof__text">{p.text}</p>
       </div>
     ))}
-  </section>
-
-  <section class="section" aria-label="Introduction">
-    <div class="narrow">
-      <p class="statement__text">I make technical search simple for senior stakeholders. My work protects the traffic a business already has when its website changes, and measures the visibility it is gaining in AI answers, not just in rankings.</p>
-      <a class="textlink" href="/about/">Read my experience <span aria-hidden="true">→</span></a>
-    </div>
   </section>
 
   <section class="section section--white" aria-labelledby="areas-title">
@@ -112,6 +113,8 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
       ))}
     </ul>
 
+    <GeoMethod link />
+
     <div class="method">
       <div class="method__head">
         <h3 class="h3">How I run a site migration</h3>
@@ -127,7 +130,7 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
 
   {featured && (
     <section class="feature" aria-labelledby="feature-title">
-      <div class="plate plate--terracotta feature__plate" aria-hidden="true">
+      <div class="plate plate--graphite feature__plate" aria-hidden="true">
         <svg viewBox="0 0 320 360">
           <g class="fine fine--light">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
@@ -181,7 +184,7 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
       {posts.map((p) => (
         <li class="post">
           <p class="post__meta"><em>{p.data.draft ? 'In progress' : 'Article'}</em></p>
-          <h3>{p.data.title}</h3>
+          <h3>{p.data.draft ? p.data.title : <a href={`/insights/${p.id}/`}>{p.data.title}</a>}</h3>
           <p>{p.data.description}</p>
         </li>
       ))}

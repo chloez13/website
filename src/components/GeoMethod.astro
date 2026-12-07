@@ -1,0 +1,17 @@
+---
+// Chloe's four-rule method for measuring AI visibility, drawn like the migration method.
+import { geoMethod } from '../lib/geo';
+interface Props { link?: boolean; as?: 'h2' | 'h3' }
+const { link = false, as: Tag = 'h3' } = Astro.props;
+---
+<div class="method">
+  <div class="method__head">
+    <Tag class="h3">How I measure AI visibility</Tag>
+    {link && <a class="textlink" href="/about/#geo">My GEO experience <span aria-hidden="true">→</span></a>}
+  </div>
+  <ol class="method__steps method__steps--4">
+    {geoMethod.map((m) => (
+      <li><span class="method__dot" aria-hidden="true"></span><strong>{m.name}</strong><p>{m.text}</p></li>
+    ))}
+  </ol>
+</div>

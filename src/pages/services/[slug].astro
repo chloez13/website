@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Drawing from '../../components/Drawing.astro';
 import Faq from '../../components/Faq.astro';
+import GeoMethod from '../../components/GeoMethod.astro';
 import { services, type Service } from '../../lib/services';
 import { breadcrumbSchema, faqSchema, professionalServiceSchema } from '../../lib/schema';
 import { site } from '../../lib/site';
@@ -31,7 +32,7 @@ const others = services.filter((o) => o.slug !== s.slug);
         <a class="textlink" href={`/contact/?service=${s.slug}`}>Enquire about this service <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class:list={['plate', `plate--${s.plate}`, 'hero__plate', 'svc__plate']}><Drawing kind={s.drawing} light={s.plate === 'terracotta'} /></div>
+    <div class:list={['plate', `plate--${s.plate}`, 'hero__plate', 'svc__plate']}><Drawing kind={s.drawing} light={s.plate === 'graphite'} /></div>
   </section>
 
   <section class="section" aria-labelledby="who-title">
@@ -52,7 +53,25 @@ const others = services.filter((o) => o.slug !== s.slug);
         </li>
       ))}
     </ol>
+    {s.geo && <GeoMethod link />}
   </section>
+
+  {s.geo && (
+    <section class="section" aria-label="What the audit covers">
+      <div class="split">
+        <h2 class="h2">What you get</h2>
+        <div class="split__body"><ul class="rule-list">{s.geo.deliverables.map((d) => <li>{d}</li>)}</ul></div>
+      </div>
+      <div class="split">
+        <h2 class="h2">Technical checks</h2>
+        <div class="split__body"><ul class="rule-list">{s.geo.checks.map((c) => <li>{c}</li>)}</ul></div>
+      </div>
+      <div class="split">
+        <h2 class="h2">Tools</h2>
+        <div class="split__body"><p>{s.geo.tools}</p></div>
+      </div>
+    </section>
+  )}
 
   <section class="section" aria-labelledby="proof-title">
     <div class="split">

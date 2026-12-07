@@ -6,7 +6,7 @@ import Drawing from '../../components/Drawing.astro';
 import { breadcrumbSchema } from '../../lib/schema';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const plate = (s: string) => (s === 'Site migration' ? 'peach' : s === 'AI visibility' ? 'cool' : 'terracotta');
+const plate = (s: string) => (s === 'Site migration' ? 'stone' : s === 'AI visibility' ? 'cool' : 'graphite');
 const drawing = (id: string, s: string) => (id === 'domain-merge' ? 'merge' : s === 'Site migration' ? 'migration' : s === 'AI visibility' ? 'ai' : 'strategy');
 ---
 <Base
@@ -26,7 +26,7 @@ const drawing = (id: string, s: string) => (id === 'domain-merge' ? 'merge' : s 
         <li>
           <a class="card" href={`/work/${w.id}/`}>
             <div class:list={['plate', `plate--${plate(w.data.service)}`, 'card__plate']}>
-              <Drawing kind={drawing(w.id, w.data.service) as any} light={plate(w.data.service) === 'terracotta'} />
+              <Drawing kind={drawing(w.id, w.data.service) as any} light={plate(w.data.service) === 'graphite'} />
             </div>
             <p class="card__meta"><em>{w.data.service}</em><span class="label">{w.data.industry}</span></p>
             <h2>{w.data.title}</h2>

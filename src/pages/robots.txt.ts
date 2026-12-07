@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro';
 
 // Search engines and AI crawlers are all welcome: being cited by AI assistants is part of the point.
-const agents = ['Googlebot', 'Bingbot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+const search = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot'];
+// Training crawlers are a separate choice, allowed by default.
+const training = ['GPTBot', 'ClaudeBot', 'Google-Extended'];
+const agents = [...search, ...training];
 
 export const GET: APIRoute = ({ site }) => {
   const body = [

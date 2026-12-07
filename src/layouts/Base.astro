@@ -5,6 +5,7 @@ import '@fontsource/hanken-grotesk/latin-300.css';
 import '@fontsource/hanken-grotesk/latin-400.css';
 import '@fontsource/hanken-grotesk/latin-500.css';
 import '@fontsource/eb-garamond/latin-400-italic.css';
+import '@fontsource/barlow-condensed/latin-600.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -46,7 +47,7 @@ const gaId = import.meta.env.PROD ? site.gaMeasurementId : null;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="sitemap" href="/sitemap-index.xml">
   <link rel="alternate" type="application/rss+xml" title={`${site.name}: insights`} href="/rss.xml">
-  <meta name="theme-color" content="#F9EEEB">
+  <meta name="theme-color" content="#F2F1EE">
   {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification}>}
   {gaId && (
     <>

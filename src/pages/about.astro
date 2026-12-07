@@ -3,20 +3,22 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site, linkedinHref } from '../lib/site';
 import { timeline, industries, tools, education, migrations } from '../lib/career';
+import { geoIntro, geoExperience } from '../lib/geo';
+import GeoMethod from '../components/GeoMethod.astro';
 import { breadcrumbSchema } from '../lib/schema';
 
 const led = migrations.filter((m) => m.role === 'Led').length;
 
 const principles = [
   { title: 'Protect what already works', text: 'Before anything changes, I benchmark the traffic and rankings a site has, so we know exactly what a migration or redesign must keep.' },
-  { title: 'Measure what AI assistants say', text: 'Rankings are only part of visibility now. I track citations, share of voice and recommendation signals across AI assistants.' },
+  { title: 'Measure what AI assistants say', text: 'Rankings are only part of visibility now. I set how citations, share of voice and recommendations are measured across AI assistants.' },
   { title: 'Explain it plainly', text: 'Senior stakeholders get the decision, the risk and the number, not the jargon.' },
   { title: 'Automate the repeat work', text: 'I build Claude skills that produce monthly SEO reports and branded decks, so the team spends its time on the thinking.' },
 ];
 ---
 <Base
   title={`Experience: ${site.name}, SEO and AI search director`}
-  description="Chloe Zheng’s experience: SEO Director at Alley Group in Sydney, 11 site migrations, AI visibility benchmarking, and a path from Apple to agency search."
+  description="Chloe Zheng’s experience: SEO Director at Alley Group in Sydney, 11 site migrations, GEO strategy and measurement, and a path from Apple to agency search."
   ogType="profile"
   schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Experience', path: '/about/' }])]}
 >
@@ -51,7 +53,19 @@ const principles = [
     </ol>
   </section>
 
-  <section class="section" aria-labelledby="migrations-title">
+  <section class="section" id="geo" aria-labelledby="geo-title">
+    <div class="split">
+      <h2 id="geo-title" class="h2">GEO and AI search</h2>
+      <div class="split__body">{geoIntro.map((p) => <p>{p}</p>)}</div>
+    </div>
+    <GeoMethod />
+    <dl class="named">
+      {geoExperience.map((g) => (<div class="named__row"><dt>{g.name}</dt><dd>{g.text}</dd></div>))}
+    </dl>
+    <div class="section__foot"><a class="textlink" href="/services/ai-visibility-audit/">AI visibility audits <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="migrations-title">
     <div class="section__head">
       <h2 id="migrations-title" class="h2">11 site migrations</h2>
       <p class="label">{led} led, {migrations.length - led + 1} supported</p>
@@ -69,7 +83,7 @@ const principles = [
     <div class="section__foot"><p class="label">Clients are described by industry, not named.</p></div>
   </section>
 
-  <section class="section section--white" aria-labelledby="how-title">
+  <section class="section" aria-labelledby="how-title">
     <div class="section__head"><h2 id="how-title" class="h2">How I work</h2></div>
     <ul class="areas">
       {principles.map((p, i) => (
@@ -82,7 +96,7 @@ const principles = [
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="background-title">
+  <section class="section section--white" aria-labelledby="background-title">
     <div class="section__head"><h2 id="background-title" class="h2">Background</h2></div>
     <div class="facts" style="padding-top:0">
       <div><h3 class="h3">Industries</h3><p>{industries}</p></div>
