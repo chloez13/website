@@ -7,10 +7,10 @@ import { linkedinHref, site } from '../lib/site';
 import { timeline, industries, tools, education } from '../lib/career';
 
 const featured = (await getCollection('work')).find((w) => w.data.featured);
-// The AI visibility piece leads: it serves the job search best (brief, open questions).
+// Published articles come first, then drafts in this order.
 const postOrder = ['measuring-ai-visibility', 'migration-checklist', 'hreflang-essentials'];
 const posts = (await getCollection('insights'))
-  .sort((a, b) => postOrder.indexOf(a.id) - postOrder.indexOf(b.id))
+  .sort((a, b) => Number(a.data.draft) - Number(b.data.draft) || postOrder.indexOf(a.id) - postOrder.indexOf(b.id))
   .slice(0, 3);
 
 const proof = [
@@ -184,7 +184,7 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
       {posts.map((p) => (
         <li class="post">
           <p class="post__meta"><em>{p.data.draft ? 'In progress' : 'Article'}</em></p>
-          <h3>{p.data.title}</h3>
+          <h3>{p.data.draft ? p.data.title : <a href={`/insights/${p.id}/`}>{p.data.title}</a>}</h3>
           <p>{p.data.description}</p>
         </li>
       ))}

@@ -282,6 +282,7 @@ main { display: block; padding-top: var(--nav); }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: .4em; }
 .prose a { text-underline-offset: 4px; }
+.prose strong { font-weight: 500; }
 
 /* plain list with hairlines */
 .rule-list { list-style: none; padding: 0; border-top: 1px solid var(--hair); }
