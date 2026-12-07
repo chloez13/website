@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../lib/site';
 import { breadcrumbSchema } from '../lib/schema';
-const updated = '2 December 2026';
+const updated = '7 December 2026';
+const usesGa = Boolean(site.gtmContainerId);
 ---
 <Base
   title={`Privacy policy: ${site.name}`}
@@ -17,8 +18,15 @@ const updated = '2 December 2026';
       <article class="prose">
         <p>This website belongs to {site.name}, {site.city}, {site.country}. I handle personal information in line with the Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth).</p>
         <h2>What this site collects</h2>
-        <p>This site has no forms and sets no cookies. It is hosted on Cloudflare, which keeps standard server logs (such as IP address and pages requested) for security and reliability.</p>
+        <p>This site has no forms{usesGa ? '' : ' and sets no cookies'}. It is hosted on Cloudflare, which keeps standard server logs (such as IP address and pages requested) for security and reliability.</p>
         <p>I use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies, does not track you across other websites and does not identify you personally.</p>
+        {usesGa && (
+          <>
+            <h2>Google Analytics</h2>
+            <p>I also use Google Analytics to understand how people find and use this site, such as which pages they visit, how long they stay and roughly where they are (country or city). Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_*</code>) to tell one visit from the next. It does not give me your name or contact details, and I do not use it for advertising.</p>
+            <p>Google processes this data on its servers, which may be outside Australia. You can read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>. To opt out, block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>
+          </>
+        )}
         <h2>When you contact me</h2>
         <p>If you email me or message me on LinkedIn, I receive your name, contact details and anything you choose to tell me. I use this only to reply to you and to discuss the work or role you contacted me about. I do not sell it or share it for marketing.</p>
         <h2>Your rights</h2>
