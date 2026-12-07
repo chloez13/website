@@ -35,7 +35,7 @@ A portfolio for an SEO specialist that behaves like the thing she works on: sear
 
 ## Evidence on Hand
 
-Facts come from Chloe's website brief (Claude Doc). Confirmed facts include: 11 site migrations (seven led, four supported); Travel Card rankings from #8 to #2 for a travel money client of 4+ years; FY27 AI visibility benchmarks for AU and NZ; a three-person team; Claude skills for reporting; and her career path and education. Unconfirmed: the 45 → 85 figure, so leave it out. Do not invent metrics, clients or testimonials.
+Facts come from Chloe's website brief (Claude Doc). Confirmed facts include: 11 site migrations (seven led, four supported); Travel Card rankings from #8 to #2 for a travel money client of 4+ years; FY27 AI visibility benchmarks for AU and NZ; a three-person team; Claude skills for reporting; and her career path and education. GEO work is described as strategy, measurement and directing delivery, led by the four-rule measurement method (`src/lib/geo.ts`); no GEO results or client performance figures are published. Unconfirmed: the 45 → 85 figure, so leave it out. Do not invent metrics, clients or testimonials.
 
 ## Product Principles
 

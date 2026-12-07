@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Serp from '../components/Serp.astro';
+import GeoMethod from '../components/GeoMethod.astro';
 import { linkedinHref, site } from '../lib/site';
 import { timeline, industries, tools, education } from '../lib/career';
 
@@ -33,11 +34,11 @@ const areas = [
   {
     n: 'ii.',
     title: 'AI visibility (GEO)',
-    line: 'Measuring how often AI assistants cite and recommend a brand, and growing it.',
+    line: 'Strategy and measurement for how AI assistants mention, cite and recommend a brand.',
     points: [
-      'Citations, share of voice and recommendation signals',
+      'A four-rule method for measuring AI visibility',
+      'KPIs for AI Overview citations, share of voice and AI traffic',
       'Benchmarks for a recruitment business across AU and NZ',
-      'Reporting that senior stakeholders can act on',
     ],
   },
   {
@@ -83,7 +84,7 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
 
   <section class="section" aria-label="Introduction">
     <div class="statement">
-      <p class="statement__text">I make technical search simple for senior stakeholders. My work protects the traffic a business already has when its website changes, and measures the visibility it is gaining in AI answers, not just in rankings.</p>
+      <p class="statement__text">I make technical search simple for senior stakeholders. My work protects the traffic a business already has when its website changes, and measures how visible it is in AI answers, not just in rankings.</p>
       <a class="textlink" href="/about/">Read my experience <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -111,6 +112,8 @@ const description = 'Chloe Zheng leads SEO and GEO at Alley Group in Sydney. 11 
         </li>
       ))}
     </ul>
+
+    <GeoMethod link />
 
     <div class="method">
       <div class="method__head">

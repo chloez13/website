@@ -1,6 +1,8 @@
 // The three consulting services (SEO Consulting by Chloe). FAQs are general guidance, not promises:
 // no timelines, prices or guarantees, which Chloe has not supplied.
 
+import { geoChecks, geoTools } from './geo';
+
 export type Service = {
   slug: string;
   name: string;
@@ -12,6 +14,8 @@ export type Service = {
   includedTitle: string;
   included: { name: string; text: string }[];
   proof: string[];
+  /** GEO page only: the measurement method, technical checks, deliverables and tools. */
+  geo?: { deliverables: string[]; checks: string[]; tools: string };
   faq: { q: string; a: string }[];
 };
 
@@ -29,8 +33,8 @@ export const services: Service[] = [
       { name: 'Audit', text: 'Crawl the current site and benchmark rankings and traffic, so we know what must be kept.' },
       { name: 'Redirect mapping', text: 'Give every old URL a home on the new site.' },
       { name: 'Staging checks', text: 'Test redirects, tags, templates and structured data before launch.' },
-      { name: 'Launch', text: 'Go live against my SEO and GEO migration checklist, with a rollback plan.' },
-      { name: 'Monitoring', text: 'Track crawl errors, rankings and traffic for the weeks after launch.' },
+      { name: 'Launch', text: 'Go live against my SEO and GEO migration checklist, with a rollback plan and a check that approved AI crawlers can reach the site.' },
+      { name: 'Monitoring', text: 'Run an SEO and GEO audit after launch, then track crawl errors, rankings and traffic for the weeks that follow.' },
     ],
     proof: [
       '11 migrations: seven led and four supported',
@@ -55,20 +59,31 @@ export const services: Service[] = [
     forWho: 'Heads of marketing who want to know whether their brand shows up in AI answers, and how to improve it.',
     includedTitle: 'What gets measured',
     included: [
-      { name: 'Citations', text: 'How often AI assistants link to or quote your site when they answer questions in your category.' },
-      { name: 'Share of voice', text: 'How often your brand is mentioned in AI answers compared with your competitors.' },
-      { name: 'Recommendation signals', text: 'Whether assistants recommend your brand, and what they say when they do.' },
-      { name: 'Benchmark report', text: 'A baseline you can track over time, with the actions most likely to lift visibility.' },
+      { name: 'AI share of voice', text: 'How often your brand appears in AI answers compared with your competitors, in total and for non-branded questions.' },
+      { name: 'AI citations', text: 'How often AI assistants link to your site when they answer questions in your category.' },
+      { name: 'AI Overview citations', text: 'Where Google’s AI Overviews cite you, reported separately from your page rankings.' },
+      { name: 'AI traffic and revenue', text: 'Visits from AI assistants in GA4, tied to enquiries, orders or revenue.' },
+      { name: 'Sentiment', text: 'What each assistant says about your brand, and whether it recommends you.' },
     ],
+    geo: {
+      deliverables: [
+        'A fixed prompt set, agreed with you before anything is measured',
+        'A baseline for every measure, against your competitors',
+        'A quarterly GEO strategy tied to your SEO priorities',
+      ],
+      checks: geoChecks,
+      tools: geoTools,
+    },
     proof: [
       'Built FY27 search and AI visibility benchmarks for a recruitment business across Australia and New Zealand',
-      'Tracks share of voice and citations across AI assistants',
-      'Reporting written for senior stakeholders',
+      'Wrote a GEO strategy for a foreign exchange brand: 64 tracked prompts, four themes and 13 deliverables',
+      'Rewrote client KPIs to include AI share of voice, citations and traffic',
+      'Wrote the GEO reporting requirements for my agency’s reporting platform',
     ],
     faq: [
       { q: 'What is GEO?', a: 'Generative engine optimisation: improving how often AI assistants such as ChatGPT, Gemini and Perplexity mention, cite and recommend your brand.' },
-      { q: 'Is this different from SEO?', a: 'It builds on SEO. Strong, crawlable, well-structured content still matters, but AI answers need their own measurement.' },
-      { q: 'What do I get at the end?', a: 'A benchmark of your citations, share of voice and recommendation signals, and a prioritised list of actions.' },
+      { q: 'Is this different from SEO?', a: 'It builds on SEO, so I plan the two together. Strong, crawlable, well-structured content still matters, but AI answers need their own measurement.' },
+      { q: 'What do I get at the end?', a: 'A fixed prompt set, a baseline for every measure, and a quarterly GEO strategy tied to your SEO priorities.' },
       { q: 'How is pricing set?', a: 'It depends on the number of markets and competitors. Enquire for pricing.' },
     ],
   },

@@ -194,6 +194,7 @@ main { display: block; padding-top: var(--nav); }
 .method__steps li:last-child .method__dot { background: var(--ink); }
 .method__steps strong { display: block; font-weight: 400; font-size: 19px; letter-spacing: -.01em; }
 .method__steps p { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+.method__steps--4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1023px) {
   .method__steps { grid-template-columns: 1fr; gap: 28px; padding-left: 40px; }
   .method__steps::before { left: 11px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
@@ -285,6 +286,14 @@ main { display: block; padding-top: var(--nav); }
 /* plain list with hairlines */
 .rule-list { list-style: none; padding: 0; border-top: 1px solid var(--hair); }
 .rule-list li { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+
+/* named list: term left, detail right, on the split's columns */
+.named { margin: 72px var(--edge) 0; }
+.named__row { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--hair); align-items: baseline; }
+.named__row:last-child { border-bottom: 1px solid var(--hair); }
+.named dt { font-size: 22px; letter-spacing: -.01em; }
+.named dd { margin: 0; color: var(--ink-2); max-width: 44em; }
+@media (max-width: 1023px) { .named__row { grid-template-columns: 1fr; gap: 8px; } }
 
 /* data table */
 .table-wrap { padding: 0 var(--edge); overflow-x: auto; }
